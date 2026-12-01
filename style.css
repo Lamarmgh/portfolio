@@ -1,0 +1,567 @@
+/* ==========================================================
+   طريقة القراءة: كل سطر عليه تعليق بين علامتي التعليق يشرح وش يسوي
+   ✏️ = مكان تقدر تعدّل فيه التصميم
+   ========================================================== */
+
+
+/* ============ 1. المتغيرات: كل الألوان في مكان واحد ============ */
+:root {                                   /* :root = وسم html. أي متغير هنا متاح لكل الصفحة */
+  --primary: #8A5A86;                     /* ✏️ اللون الأساسي: موف. غيّري هذا السطر ويتغير لون الموقع كله */
+  --primary-hover: #744A70;               /* ✏️ نفس اللون أغمق شوي، لما يمر الماوس */
+  --primary-soft: rgba(138, 90, 134, 0.12); /* ✏️ نفس اللون شفاف 12% للخلفيات الخفيفة. rgba = أحمر، أخضر، أزرق، شفافية */
+  --accent: #2F7A57;                      /* ✏️ اللون الثاني: أخضر (للتدرج والوسوم) */
+  --accent-soft: rgba(47, 122, 87, 0.13); /* الأخضر شفاف لخلفية الوسوم */
+
+  --bg: #FAF7F9;                          /* خلفية الصفحة */
+  --surface: #FFFFFF;                     /* خلفية البطاقات */
+  --border: #EAE1E8;                      /* لون الحدود */
+  --text: #221A21;                        /* لون النص الأساسي */
+  --muted: #5E5460;                       /* لون النص الثانوي (أفتح) */
+  --on-primary: #FFFFFF;                  /* لون النص فوق اللون الأساسي (أبيض) */
+
+  --radius: 18px;                         /* ✏️ مقدار دوران زوايا البطاقات */
+  --space-sm: 0.75rem;                    /* مسافة صغيرة. rem = مضاعف حجم الخط الأساسي (16px) */
+  --space-md: 1.5rem;                     /* مسافة متوسطة */
+  --space-lg: 4rem;                       /* مسافة كبيرة بين الأقسام */
+  --shadow: 0 8px 24px rgba(34, 26, 33, 0.06); /* الظل: يمين/يسار 0، تحت 8px، انتشار 24px، لون شفاف */
+}
+
+/* ============ 2. الوضع الداكن: نفس الأسماء بقيم داكنة ============ */
+[data-theme="dark"] {                     /* يتفعل لما الـ JS يحط data-theme="dark" على html، فتنستبدل المتغيرات */
+  --primary: #D1A3CC;                     /* موف أفتح عشان يبان على الأسود */
+  --primary-hover: #E0BCDB;
+  --primary-soft: rgba(209, 163, 204, 0.15);
+  --accent: #7FD1A6;
+  --accent-soft: rgba(127, 209, 166, 0.15);
+
+  --bg: #141015;                          /* خلفية داكنة */
+  --surface: #1E1820;                     /* بطاقات داكنة */
+  --border: #33293A;
+  --text: #F7F2F6;                        /* نص فاتح */
+  --muted: #B5A9B4;
+  --on-primary: #141015;                  /* النص فوق الزر الفاتح يصير غامق عشان يقرأ */
+
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35); /* ظل أقوى في الداكن */
+}
+
+/* ============ 3. القواعد الأساسية ============ */
+*,                                        /* * = كل العناصر */
+*::before,                                /* والعناصر الوهمية قبل */
+*::after {                                /* وبعد */
+  box-sizing: border-box;                 /* العرض يشمل الحشو والحدود. يمنع العناصر تطلع أعرض من الشاشة */
+}
+
+html {
+  scroll-behavior: smooth;                /* لما تضغط رابط #about يتمرر بنعومة بدل ما ينط */
+}
+
+body {
+  margin: 0;                              /* نشيل الهامش الافتراضي للمتصفح */
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; /* الخط، ولو ما حمّل يستخدم خط الجهاز */
+  background-color: var(--bg);            /* var(--bg) = استخدم قيمة المتغير */
+  color: var(--text);                     /* لون النص */
+  line-height: 1.7;                       /* المسافة بين الأسطر (1.7 × حجم الخط) */
+  transition: background-color 0.25s ease, color 0.25s ease; /* لما يتغير الوضع، الألوان تتبدل بنعومة خلال ربع ثانية */
+  overflow-x: hidden;                     /* (جديد) أمان إضافي: يمنع أي تمرير أفقي على الجوال (شرط 5) */
+}
+
+img {
+  max-width: 100%;                        /* الصورة ما تطلع أعرض من الصندوق اللي هي فيه */
+  height: auto;                           /* الطول يتناسب مع العرض */
+  display: block;                         /* نشيل الفراغ الصغير اللي يطلع تحت الصور */
+}
+
+a {
+  color: inherit;                         /* الروابط تاخذ لون أبوها بدل الأزرق الافتراضي */
+  text-decoration: none;                  /* بدون خط تحت */
+}
+
+:focus-visible {                          /* لما تتنقل بلوحة المفاتيح (Tab) */
+  outline: 3px solid var(--primary);      /* يطلع إطار واضح حول العنصر */
+  outline-offset: 3px;                    /* بعيد عنه 3px */
+  border-radius: 6px;                     /* زوايا الإطار مدورة */
+}
+
+.container {                              /* الحاوية اللي توسّط المحتوى */
+  width: min(1080px, 92%);                /* العرض = الأصغر بين 1080px و 92% من الشاشة */
+  margin-inline: auto;                    /* هامش يمين ويسار تلقائي = توسيط */
+}
+
+.section {
+  padding-block: var(--space-lg);         /* حشو فوق وتحت كل قسم */
+  scroll-margin-top: 84px;                /* لما تنتقل للقسم، يوقف تحت الشريط الثابت بدل ما يتغطى */
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);    /* clamp(أصغر, مرن, أكبر): يكبر مع الشاشة بين الحدين */
+  margin: 0 0 var(--space-md);            /* هامش: فوق 0، يمين/يسار 0، تحت متوسط */
+  display: inline-block;                  /* (جديد) عشان الخط اللي تحت ياخذ عرض الكلمة بس */
+  position: relative;                     /* (جديد) مرجع لموقع الخط اللي تحت */
+}
+
+.section-title::after {                   /* (جديد) خط ملوّن صغير تحت كل عنوان قسم */
+  content: "";                            /* عنصر وهمي فاضي (لازم content عشان يظهر) */
+  display: block;                         /* ياخذ سطر لحاله */
+  width: 48px;                            /* ✏️ طول الخط */
+  height: 4px;                            /* سماكته */
+  margin-top: 0.4rem;                     /* بعده عن العنوان */
+  border-radius: 999px;                   /* أطراف مدورة */
+  background: linear-gradient(90deg, var(--primary), var(--accent)); /* تدرج من الموف للأخضر */
+}
+
+/* ============ 4. الشريط العلوي (ثابت وضبابي) ============ */
+.site-header {
+  position: sticky;                       /* يلصق فوق لما تنزل */
+  top: 0;                                 /* يلصق عند أعلى الشاشة بالضبط */
+  z-index: 100;                           /* يكون فوق باقي العناصر */
+  background-color: color-mix(in srgb, var(--bg) 82%, transparent); /* خلفية = لون الصفحة 82% + شفاف */
+  backdrop-filter: blur(12px);            /* يغبّش اللي وراه (تأثير الزجاج) */
+  border-bottom: 1px solid var(--border); /* خط رفيع تحته */
+}
+
+.nav-bar {
+  display: flex;                          /* Flexbox: العناصر جنب بعض */
+  align-items: center;                    /* توسيط عمودي */
+  justify-content: space-between;         /* توزيع: الأول في طرف والأخير في الطرف الثاني */
+  gap: 1rem;                              /* مسافة بين العناصر */
+  padding-block: 0.9rem;                  /* حشو فوق وتحت */
+}
+
+.brand {
+  font-weight: 700;                       /* خط عريض */
+  font-size: 1.15rem;                     /* أكبر شوي */
+  color: var(--primary);                  /* باللون الأساسي */
+}
+
+.nav-links {
+  display: flex;                          /* الروابط جنب بعض */
+  align-items: center;
+  gap: 1.25rem;
+  list-style: none;                       /* نشيل النقاط حق القائمة */
+  margin: 0;
+  padding: 0;                             /* نشيل الحشو الافتراضي للقائمة */
+}
+
+.nav-links a {
+  color: var(--muted);                    /* لون ثانوي */
+  font-weight: 500;
+  transition: color 0.2s ease;            /* تغيير اللون بنعومة */
+}
+
+.nav-links a:hover {                      /* :hover = لما يمر الماوس */
+  color: var(--primary);
+}
+
+.theme-btn {                              /* زر الوضع الداكن */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;                /* حشو: فوق/تحت 0.45، يمين/يسار 0.9 */
+  border: 1px solid var(--border);
+  border-radius: 999px;                   /* رقم كبير = شكل كبسولة */
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;                   /* الأزرار ما ترث الخط تلقائياً، فنقول لها ورثي */
+  font-size: 0.9rem;
+  cursor: pointer;                        /* مؤشر اليد */
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);            /* يرتفع 1px لفوق */
+}
+
+/* ============ 5. الواجهة (Hero) ============ */
+.hero {
+  padding-block: 5rem 4rem;               /* فوق 5rem، تحت 4rem */
+  background:
+    radial-gradient(circle at 85% 0%, var(--primary-soft), transparent 55%),  /* ✏️ (معدّل) دائرة ضوء موف فوق يمين */
+    radial-gradient(circle at 10% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 50%); /* (جديد) دائرة خضراء تحت يسار */
+}
+
+.hero-content {
+  max-width: 700px;                       /* النص ما يصير عريض مرة فيصعب قراءته */
+}
+
+.greeting-badge {
+  display: inline-block;                  /* span عادةً ما ياخذ حشو فوق/تحت، inline-block يخليه ياخذ */
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.hero h1 {                                /* h1 اللي داخل .hero بس */
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+  background: linear-gradient(90deg, var(--primary), var(--accent)); /* (جديد) تدرج للاسم */
+  -webkit-background-clip: text;          /* (جديد) نقص الخلفية على شكل الحروف (للسفاري وكروم) */
+  background-clip: text;                  /* (جديد) نفس السطر اللي فوق بالصيغة القياسية */
+  color: transparent;                     /* (جديد) نخلي الحروف شفافة عشان يبان التدرج */
+  width: fit-content;                     /* (جديد) عرض العنوان = عرض الاسم بس، عشان التدرج يكمل عليه */
+}
+
+.hero-role {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  color: var(--primary);
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.hero-bio {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0 0 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;                        /* لو ضاقت الشاشة الأزرار تنزل سطر */
+  gap: 0.9rem;
+}
+
+/* الأزرار العامة */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid transparent;          /* حد شفاف عشان الأزرار كلها نفس الحجم */
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);            /* يرتفع لما تمر عليه */
+}
+
+.btn-primary {                            /* الزر المعبّى */
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-outline {                            /* الزر المفرّغ */
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ============ 6. عنّي (Bento Grid) ============ */
+.bento-grid {
+  display: grid;                          /* Grid: شبكة صفوف وأعمدة */
+  grid-template-columns: repeat(3, 1fr);  /* 3 أعمدة متساوية. fr = جزء من المساحة */
+  gap: 1.25rem;
+}
+
+.bento-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);    /* (جديد) شريط أخضر فوق كل بطاقة */
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.bento-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.bento-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bento-wide {
+  grid-column: span 2;                    /* هالبطاقة تاخذ عمودين */
+}
+
+.bento-photo {
+  display: flex;
+  flex-direction: column;                 /* العناصر فوق بعض بدل جنب بعض */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;                     /* 50% = دائرة */
+  object-fit: cover;                      /* الصورة تعبي الدائرة بدون ما تنمط */
+  border: 3px solid var(--primary);
+}
+
+/* ============ 7. المهارات (Flexbox) ============ */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;                        /* تنزل سطر جديد لما تضيق الشاشة */
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skill-badge {
+  padding: 0.55rem 1.1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-badge:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* ============ 8. المشاريع ============ */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;              /* all = أي خاصية تتغير تتحرك بنعومة */
+}
+
+.filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filter-btn[aria-pressed="true"] {        /* [ ] = اختيار حسب خاصية: الزر المحدد حالياً */
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* أعمدة تلقائية: كل بطاقة 260px على الأقل. على الجوال تصير عمود واحد بدون media query */
+  gap: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;                       /* يقص الصورة على حدود الزوايا المدورة */
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 14px 32px var(--primary-soft); /* (جديد) ظل موف لما تمر عليها */
+}
+
+.project-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;                   /* نسبة الصورة ثابتة 16:9 */
+  object-fit: contain;                    /* (معدّل) الصورة كاملة بدون قص، عشان تبان كل الشاشات في التصميم */
+  background-color: var(--bg);            /* (جديد) لون للمساحة الباقية حول الصورة */
+  border-bottom: 1px solid var(--border);
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                                /* ياخذ باقي طول البطاقة، عشان الروابط تنزل تحت في كل البطاقات */
+  padding: 1.25rem;
+}
+
+.project-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.project-desc {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  flex: 1;                                /* الوصف يتمدد ويدفّ الوسوم والروابط لتحت */
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+}
+
+.tag {                                    /* الشارات اللي ينشئها الـ JS */
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--accent-soft);   /* (معدّل) الوسوم بالأخضر */
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;                        /* (جديد) لو الشاشة ضيقة الرابطين ينزلون تحت بعض */
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+/* ============ 9. التواصل ============ */
+.contact-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.contact-box p {
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 1.5rem;                  /* auto يمين ويسار = توسيط الفقرة */
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.copy-feedback {
+  margin-top: 0.85rem;
+  min-height: 1.4rem;                     /* يحجز مكان للرسالة عشان الصفحة ما تنط لما تظهر */
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* ============ 10. الشريط السفلي ============ */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1.75rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ============ 11. حركة ظهور الأقسام ============ */
+.reveal {                                 /* الحالة الأولى: مخفي ونازل شوي */
+  opacity: 0;                             /* شفاف تماماً */
+  transform: translateY(18px);            /* نازل 18px */
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {                      /* لما الـ JS يضيف is-visible */
+  opacity: 1;                             /* يظهر */
+  transform: translateY(0);               /* ويرجع مكانه */
+}
+
+/* ============ 12. الجوال (شرط 5: 360 بكسل) ============ */
+@media (max-width: 700px) {               /* القواعد هنا تشتغل بس لو الشاشة 700px أو أقل */
+  .nav-bar {
+    flex-wrap: wrap;                      /* عناصر الشريط تنزل سطر */
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    order: 3;                             /* الروابط تنزل آخر شي (تحت الاسم والزر) */
+    width: 100%;                          /* تاخذ السطر كامل */
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;           /* عمود واحد */
+  }
+
+  .bento-wide {
+    grid-column: span 1;                  /* البطاقة العريضة ترجع عمود واحد */
+  }
+
+  .hero {
+    padding-block: 3.25rem 2.5rem;        /* مسافات أقل */
+  }
+
+  .contact-box {
+    padding: 1.25rem;                     /* (جديد) حشو أقل على الجوال */
+  }
+}
+
+/* ============ 13. احترام إعداد "تقليل الحركة" ============ */
+@media (prefers-reduced-motion: reduce) { /* لو المستخدم مفعّل تقليل الحركة في جهازه */
+  html {
+    scroll-behavior: auto;                /* نلغي التمرير الناعم */
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;          /* نلغي كل الحركات. !important = أولوية فوق أي قاعدة ثانية */
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;                           /* الأقسام تظهر مباشرة */
+    transform: none;
+  }
+}

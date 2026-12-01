@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>لمار الحربي | Portfolio</title>
+
+  <meta name="description" content="الموقع الشخصي لـ لمار محمد الحربي، طالبة هندسة برمجيات في جامعة أم القرى: المهارات والمشاريع وروابط التواصل.">
+
+  <meta property="og:type" content="website">
+
+  <meta property="og:title" content="لمار محمد الحربي | طالبة هندسة برمجيات">
+
+  <meta property="og:description" content="مشاريعي في قواعد البيانات، تحليل الأنظمة، وتصميم الواجهات.">
+
+  <meta property="og:image" content="https://lamarmgh.github.io/portfolio/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <nav class="container nav-bar" aria-label="التنقل الرئيسي">
+
+      <a class="brand" href="#hero">لمار الحربي</a>
+
+      <ul class="nav-links">
+        <li><a href="#about">عنّي</a></li>
+        <li><a href="#skills">المهارات</a></li>
+        <li><a href="#projects">المشاريع</a></li>
+        <li><a href="#contact">التواصل</a></li>
+      </ul>
+
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="تبديل الوضع الداكن">
+        الوضع الداكن 🌙
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="hero" class="hero">
+
+      <div class="container hero-content">
+
+        <span id="greeting-text" class="greeting-badge">أهلاً بك في موقعي الشخصي</span>
+
+        <h1>لمار محمد الحربي</h1>
+
+        <p class="hero-role">طالبة هندسة برمجيات — مهتمة بقواعد البيانات وتصميم الواجهات</p>
+
+        <p class="hero-bio">
+          أحب أرتّب البيانات وأحوّل الفكرة إلى نظام واضح: من تحليل المتطلبات ورسم المخططات، إلى قاعدة بيانات تشتغل وواجهة سهلة الاستخدام.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">شاهد مشاريعي</a>
+          <a href="#contact" class="btn btn-outline">تواصل معي</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section reveal">
+
+      <div class="container">
+        <h2 class="section-title">عنّي</h2>
+
+        <div class="bento-grid">
+
+          <article class="bento-card bento-wide">
+            <h3>نبذة مختصرة</h3>
+            <p>
+              طالبة في قسم هندسة البرمجيات بجامعة أم القرى. أستمتع بالمشاريع اللي تبدأ بفهم المشكلة وتنتهي بنظام مرتب، وأحب الشغل الجماعي، وغالباً أمسك جزء التصميم والتخطيط في الفريق.
+            </p>
+          </article>
+
+          <article class="bento-card bento-photo">
+            <img class="avatar" src="avatar.svg" alt="الحرف الأول من اسم لمار" width="400" height="400">
+            <strong>لمار محمد الحربي</strong>
+          </article>
+
+          <article class="bento-card">
+            <h3>الجامعة والتخصص</h3>
+            <p>بكالوريوس هندسة البرمجيات — جامعة أم القرى.</p>
+          </article>
+
+          <article class="bento-card">
+            <h3>أتعلم حالياً</h3>
+            <p>بناء صفحات الويب بـ HTML و CSS و JavaScript، وكتابة استعلامات SQL أعمق.</p>
+          </article>
+
+          <article class="bento-card">
+            <h3>اهتماماتي</h3>
+            <p>تصميم قواعد البيانات، تحليل الأنظمة، وتصميم واجهات التطبيقات (UI/UX).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section reveal">
+      <div class="container">
+        <h2 class="section-title">المهارات</h2>
+        <ul class="skills-list">
+          <li class="skill-badge">SQL / MySQL</li>
+          <li class="skill-badge">ER Diagram</li>
+          <li class="skill-badge">Relational Schema</li>
+          <li class="skill-badge">تحليل المتطلبات</li>
+          <li class="skill-badge">UML Diagrams</li>
+          <li class="skill-badge">Figma &amp; UI/UX</li>
+          <li class="skill-badge">HTML &amp; CSS</li>
+          <li class="skill-badge">JavaScript</li>
+          <li class="skill-badge">Git &amp; GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section reveal">
+      <div class="container">
+        <h2 class="section-title">المشاريع</h2>
+
+        <div class="filter-bar" role="group" aria-label="تصفية المشاريع">
+
+          <button type="button" class="filter-btn" data-category="all" aria-pressed="true">الكل</button>
+          <button type="button" class="filter-btn" data-category="database" aria-pressed="false">قواعد بيانات</button>
+          <button type="button" class="filter-btn" data-category="analysis" aria-pressed="false">تحليل أنظمة</button>
+          <button type="button" class="filter-btn" data-category="design" aria-pressed="false">تصميم واجهات</button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <div class="container">
+        <h2 class="section-title">التواصل</h2>
+        <div class="contact-box">
+          <p>يسعدني تواصلكم للتعاون في المشاريع الطلابية، الهاكاثونات، أو فرص التدريب.</p>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:lamarmghalharbi@gmail.com">البريد الإلكتروني</a>
+
+            <button type="button" id="copy-email-btn" class="btn btn-outline" data-email="lamarmghalharbi@gmail.com">نسخ البريد 📋</button>
+
+            <a class="btn btn-outline" href="https://github.com/Lamarmgh" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-outline" href="https://linkedin.com/in/lamar-alharbi-827474366" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> لمار محمد الحربي — مبني ضمن معسكر من الصفر إلى البورتفوليو</p>
+    </div>
+  </footer>
+
+  <template id="project-card-template">
+    <article class="project-card">
+      <img class="project-img" src="" alt="" width="800" height="450" loading="lazy">
+      <div class="project-body">
+        <h3 class="project-title"></h3>
+        <p class="project-desc"></p>
+        <div class="project-tags"></div>
+        <div class="project-links">
+          <a class="project-link demo-link" href="#" target="_blank" rel="noopener">معاينة المشروع</a>
+          <a class="project-link code-link" href="#" target="_blank" rel="noopener">الكود على GitHub</a>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
